@@ -6,17 +6,17 @@ def calculate_speed(distance, time):
     return distance / time
 
 def main():
-    # This checks if Jenkins passed arguments
+    # Jenkins passes values as: python speed.py 100 2
     if len(sys.argv) == 3:
         distance = float(sys.argv[1])
         time = float(sys.argv[2])
     else:
-        # This is only used when YOU run on your local PC
+        # Local usage only
         distance = float(input("Enter distance traveled (in km): "))
         time = float(input("Enter time taken (in hours): "))
 
     speed = calculate_speed(distance, time)
-    print("Speed:", speed)
+    print(f"Speed: {speed} km/h")
 
 if __name__ == "__main__":
     main()
