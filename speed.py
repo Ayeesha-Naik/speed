@@ -1,22 +1,22 @@
-import sys
+# speed.py
+# Program to calculate Speed
 
 def calculate_speed(distance, time):
     if time <= 0:
         raise ValueError("Time must be greater than zero.")
     return distance / time
 
-def main():
-    # Jenkins passes values as: python speed.py 100 2
-    if len(sys.argv) == 3:
-        distance = float(sys.argv[1])
-        time = float(sys.argv[2])
-    else:
-        # Local usage only
-        distance = float(input("Enter distance traveled (in km): "))
-        time = float(input("Enter time taken (in hours): "))
+try:
+    print("=== Speed Calculator ===")
+    distance = float(input("Enter the distance traveled (in km): "))
+    time = float(input("Enter the time taken (in hours): "))
 
     speed = calculate_speed(distance, time)
-    print(f"Speed: {speed} km/h")
 
-if __name__ == "__main__":
-    main()
+    print("\n--- Results ---")
+    print(f"Distance traveled: {distance} km")
+    print(f"Time taken: {time} hours")
+    print(f"Speed = {speed} km/h")
+
+except ValueError:
+    print("Invalid input! Please enter numeric values and time > 0.")
